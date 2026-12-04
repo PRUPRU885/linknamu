@@ -9,6 +9,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fdf1e6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1513" },
+  ],
 };
 
 // 첫 렌더 전에 테마를 적용해 화면 깜빡임을 막는다
@@ -27,10 +31,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Pretendard: 한글이 포함된 둥근 산세리프. 쓰는 글자만 받아 오는 dynamic subset */}
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
       </head>
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors dark:bg-slate-950 dark:text-slate-100">
-        {children}
-      </body>
+      <body className="font-sans text-stone-800 antialiased dark:text-stone-100">{children}</body>
     </html>
   );
 }

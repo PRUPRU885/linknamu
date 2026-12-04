@@ -1,3 +1,43 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* 따뜻한 크림 → 연한 살구 그라데이션 배경 */
+@layer base {
+  html {
+    /* 스크롤 끝에서 튕길 때 보이는 바탕색 */
+    background-color: #fdf1e6;
+  }
+  html.dark {
+    background-color: #1a1513;
+  }
+
+  body {
+    min-height: 100dvh;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 화면에 고정된 배경 레이어: 그라데이션 + 은은한 빛 번짐 (글래스 카드가 비쳐 보이게) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(38rem 26rem at 12% 8%, rgb(255 255 255 / 0.75), transparent 70%),
+      radial-gradient(30rem 24rem at 92% 38%, rgb(253 186 140 / 0.35), transparent 70%),
+      radial-gradient(34rem 26rem at 18% 92%, rgb(252 205 170 / 0.45), transparent 70%),
+      linear-gradient(165deg, #fffaf3 0%, #fdf0e4 45%, #fbdcc8 100%);
+  }
+
+  html.dark body::before {
+    background:
+      radial-gradient(38rem 26rem at 12% 8%, rgb(120 72 48 / 0.28), transparent 70%),
+      radial-gradient(30rem 24rem at 92% 38%, rgb(180 98 60 / 0.16), transparent 70%),
+      radial-gradient(34rem 26rem at 18% 92%, rgb(140 80 50 / 0.2), transparent 70%),
+      linear-gradient(165deg, #1d1815 0%, #1a1513 50%, #241a15 100%);
+  }
+}

@@ -13,21 +13,22 @@ export default async function Home() {
   const hasCounts = Boolean(process.env.MONGODB_URI);
 
   return (
-    <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col px-6 pb-16 pt-20 sm:pt-24">
+    <main className="relative mx-auto flex min-h-[100dvh] w-full max-w-[26rem] flex-col px-7 pb-20 pt-24 sm:px-8 sm:pt-28">
       {/* 다크모드 토글: 와이어프레임 레이아웃을 밀지 않도록 모서리에 띄운다 */}
-      <div className="absolute right-4 top-4">
+      <div className="absolute right-5 top-5">
         <ThemeToggle />
       </div>
 
       <ProfileHeader name={profile.name} bio={profile.bio} image={profile.image} />
 
-      <ul className="mt-14 flex flex-col gap-6">
+      <ul className="mt-12 flex flex-col gap-4 sm:gap-5">
         {profile.links.map((link) => (
           <li key={link.id}>
             <LinkCard
               id={link.id}
               title={link.title}
               url={link.url}
+              emoji={link.emoji}
               clicks={hasCounts ? counts[link.id] ?? 0 : undefined}
             />
           </li>
